@@ -39,7 +39,7 @@ public:
 		auto param_handle = (*it++).value().toInt();
 
 		std::string errmsg;
-		if ( param_handle > 0 && param_handle < (int)mConnections.size() && mConnections[param_handle] ) {
+		if ( param_handle > 0 && param_handle < (int)mConnections.size() && mConnections[param_handle] != nullptr ) {
 			errmsg = sqlite3_errmsg( mConnections[param_handle] );
 		}
 

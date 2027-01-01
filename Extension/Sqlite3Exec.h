@@ -24,7 +24,7 @@ static int callback(void* /*data*/, int argc, char** argv, char** azColName)
 
     Sqlite3Row row;
     for ( int idx = 0; idx < argc; ++idx ) {
-        row.push( std::string(azColName[idx]), std::string(argv[idx] ? argv[idx] : "") );
+        row.push( std::string(azColName[idx]), std::string(argv[idx] != nullptr ? argv[idx] : "") );
     }
 
     result.pushRow( row );
@@ -58,7 +58,7 @@ public:
 
 		int result_handle = 0;
 
-		if ( param_handle > 0 && param_handle < (int)mConnections.size() && mConnections[param_handle] ) {
+		if ( param_handle > 0 && param_handle < (int)mConnections.size() && mConnections[param_handle] != nullptr ) {
 			// initialize result
 			result_handle = mResults.size();
 			mResults[result_handle] = Sqlite3Result();

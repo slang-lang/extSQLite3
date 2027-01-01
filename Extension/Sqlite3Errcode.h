@@ -39,7 +39,7 @@ public:
 		auto param_handle = (*it++).value().toInt();
 
 		int errorCode = 0;
-		if ( param_handle > 0 && param_handle < (int)mConnections.size() && mConnections[param_handle] ) {
+		if ( param_handle > 0 && param_handle < (int)mConnections.size() && mConnections[param_handle] != nullptr ) {
 			errorCode = sqlite3_errcode( mConnections[param_handle] );
 		}
 
