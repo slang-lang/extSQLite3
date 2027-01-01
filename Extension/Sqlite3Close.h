@@ -39,7 +39,10 @@ public:
 		auto param_handle = (*it++).value().toInt();
 
 		if ( param_handle > 0 && param_handle < (int)mConnections.size() ) {
-			sqlite3_close(mConnections[param_handle]);
+			auto& connection = mConnections[param_handle];
+
+			sqlite3_close(connection);
+			connection = nullptr;
 		}
 
 		return Runtime::ControlFlow::Normal;

@@ -4,6 +4,8 @@
 
 
 // Library includes
+#include <memory>
+#include <vector>
 
 // Project includes
 #include <Core/Extensions/AExtension.h>
@@ -26,6 +28,12 @@ public:
 public:
     void initialize( Slang::Extensions::ExtensionNamespace* scope );
     void provideMethods( Slang::Extensions::ExtensionMethods& methods );
+
+private:
+	Slang::Symbol* keepConstant( Slang::Symbol* symbol );
+
+private:
+	std::vector<std::unique_ptr<Slang::Symbol>> mConstants;
 };
 
 
