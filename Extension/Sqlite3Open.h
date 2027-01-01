@@ -38,12 +38,19 @@ public:
 
 		auto param_file = (*it++).value().toStdString();
 
-		size_t connection_handle = mConnections.size();
-		sqlite3** database = &mConnections[connection_handle];
+		size_t connection_handle = 0;
+		sqlite3* database = nullptr;
 
-		int error = sqlite3_open(param_file.c_str(), database);
+		if ( sqlite3_open(param_file.c_str(), &database) == SQLITE_OK ) {
+			connection_handle = mConnections.size();
+			mConnections[connection_handle] = database;
+		}
+		else {
+			// sqlite3 allocates a connection even if opening the database failed
+			sqlite3_close(database);
+		}
 
-		*result = Runtime::Int32Type( static_cast<int>(error ? 0 : connection_handle) );
+		*result = Runtime::Int32Type( static_cast<int>(connection_handle) );
 
 		return Runtime::ControlFlow::Normal;
 	}

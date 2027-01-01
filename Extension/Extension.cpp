@@ -49,6 +49,13 @@ Extension::Extension()
 
 Extension::~Extension()
 {
+	// close all connections that have been left open
+	for ( auto& connection : mConnections ) {
+		sqlite3_close( connection.second );
+	}
+	mConnections.clear();
+	mResults.clear();
+
 	sqlite3_shutdown();
 }
 
@@ -59,9 +66,17 @@ void Extension::initialize( Slang::Extensions::ExtensionNamespace* scope )
    //std::cout << "Extension::initialize()" << std::endl;
 
    // global vars/consts currently don't work for extensions :-(
-   scope->defineExternal( "SQLITE_VERSION", new Slang::Runtime::StringType( std::string( SQLITE_VERSION ) ) );
-   scope->defineExternal( "SQLITE_OK", new Slang::Runtime::Int32Type( SQLITE_OK ) );
+   defineConstant( scope, "SQLITE_VERSION", new Slang::Runtime::StringType( std::string( SQLITE_VERSION ) ) );
+   defineConstant( scope, "SQLITE_OK", new Slang::Runtime::Int32Type( SQLITE_OK ) );
    // TODO: add error codes here
+}
+
+void Extension::defineConstant( Slang::Extensions::ExtensionNamespace* scope, const std::string& name, Slang::Symbol* symbol )
+{
+	// the scope does not take ownership of external symbols
+	mConstants.emplace_back( symbol );
+
+	scope->defineExternal( name, symbol );
 }
 
 void Extension::provideMethods( Slang::Extensions::ExtensionMethods& methods )

@@ -54,7 +54,7 @@ public:
     }
 
     std::string getCurrentFieldName() const {
-        if ( mRowIdx <= mRowCount ) {
+        if ( isValidRow() ) {
             if ( mFieldIdx <= mFieldCount ) {
                 return mRows[mRowIdx - 1].name(mFieldIdx - 1);
             }
@@ -64,7 +64,7 @@ public:
     }
 
     std::string getCurrentFieldValue() const {
-        if ( mRowIdx <= mRowCount ) {
+        if ( isValidRow() ) {
             if ( mFieldIdx <= mFieldCount ) {
                 return mRows[mRowIdx - 1].value(mFieldIdx - 1);
             }
@@ -74,7 +74,7 @@ public:
     }
 
     std::string getFieldNameByIndex(size_t offset) const {
-        if ( mRowIdx <= mRowCount ) {
+        if ( isValidRow() ) {
             if ( offset <= mFieldCount ) {
                 return mRows[mRowIdx - 1].name(offset - 1);
             }
@@ -84,7 +84,7 @@ public:
     }
 
     std::string getFieldValueByIndex(size_t offset) const {
-        if ( mRowIdx <= mRowCount ) {
+        if ( isValidRow() ) {
             if ( offset <= mFieldCount ) {
                 return mRows[mRowIdx - 1].value(offset - 1);
             }
@@ -94,7 +94,7 @@ public:
     }
 
     std::string getFieldValueByName(const std::string& name) const {
-        if ( mRowIdx <= mRowCount ) {
+        if ( isValidRow() ) {
             for ( size_t idx = 1; idx <= mFieldCount; ++idx ) {
                 //if ( std::toupper(mRows[mRowIdx - 1].name(idx - 1)) == std::toupper(name) ) {
 
@@ -160,6 +160,11 @@ public:
 
 
 private:
+    // the row index is 1-based, 0 means that no row has been fetched yet
+    bool isValidRow() const {
+        return mRowIdx > 0 && mRowIdx <= mRowCount;
+    }
+
     void resetFieldIdx() {
         mFieldIdx = 0;
     }
