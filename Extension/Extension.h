@@ -5,7 +5,6 @@
 
 // Library includes
 #include <memory>
-#include <string>
 #include <vector>
 
 // Project includes
@@ -31,7 +30,7 @@ public:
     void provideMethods( Slang::Extensions::ExtensionMethods& methods );
 
 private:
-	void defineConstant( Slang::Extensions::ExtensionNamespace* scope, const std::string& name, Slang::Symbol* symbol );
+	Slang::Symbol* keepConstant( Slang::Symbol* symbol );
 
 private:
 	std::vector<std::unique_ptr<Slang::Symbol>> mConstants;
